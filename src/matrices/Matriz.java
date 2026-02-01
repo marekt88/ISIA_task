@@ -71,6 +71,19 @@ public class Matriz {
         return matrizResultante;
     }
 
+    public static Matriz invertirMatriz(Matriz a) {
+        int filasA = a.getDimension().height;
+        int columnasA = a.getDimension().width;
+
+        Matriz matrizResultante = new Matriz(columnasA, filasA, false);
+        for (int fila = 0; fila < filasA; fila++) {
+            for (int columna = 0; columna < columnasA; columna++) {
+                matrizResultante.datos[fila][columna] = a.datos[columna][fila];
+            }
+        }
+        return matrizResultante;
+    }
+
     @Override
     public String toString(){
         String ret = "";
